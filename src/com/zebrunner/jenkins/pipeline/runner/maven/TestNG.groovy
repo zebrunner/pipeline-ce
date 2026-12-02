@@ -96,12 +96,14 @@ public class TestNG extends Runner {
                         this.currentBuild.result = BuildResult.FAILURE
                     }
 
-                    if (isValid) {
-                        getScm().clonePush()
-                        compile("-U clean compile test")
+                    try {
+                        if (isValid) {
+                            getScm().clonePush()
+                            compile("-U clean compile test")
+                        }
+                    } finally {
+                        clean()
                     }
-                    
-                    clean()
                 }
             }
         }
@@ -175,7 +177,12 @@ public class TestNG extends Runner {
         for (File suite : suites) {
             def suitePath = suite.path
 			logger.debug("suitePath: " + suitePath)
-			
+
+			if (("/" + suitePath.replace("\\", "/")).contains("/target/")) {
+				logger.debug("Skip from scanner as Maven build output: " + suitePath)
+				continue
+			}
+
 			//verify if it is testNG suite xml file and continue scan only in this case!
 			def currentSuitePath = workspace + "/" + suitePath
 			
