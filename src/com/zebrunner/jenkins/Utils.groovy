@@ -2,6 +2,7 @@ package com.zebrunner.jenkins
 
 @Grab('org.testng:testng:6.8.8')
 import org.testng.xml.Parser
+import org.testng.xml.SuiteXmlParser
 import org.testng.xml.XmlSuite
 
 class Utils {
@@ -27,9 +28,7 @@ class Utils {
     }
 
     static XmlSuite parseSuite(String path, String content) {
-        def xmlFile = new Parser(new ByteArrayInputStream(content.getBytes("UTF-8")))
-        xmlFile.setLoadClasses(false)
-        XmlSuite currentSuite = xmlFile.parseToList().get(0)
+        XmlSuite currentSuite = new SuiteXmlParser().parse(path, new ByteArrayInputStream(content.getBytes("UTF-8")), false)
         currentSuite.setFileName(path)
         return currentSuite
     }
