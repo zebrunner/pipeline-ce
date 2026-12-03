@@ -99,7 +99,7 @@ public class TestNG extends Runner {
                     try {
                         if (isValid) {
                             getScm().clonePush()
-                            compile("-U clean compile test")
+                            compile("-U clean test-compile")
                         }
                     } finally {
                         clean()
